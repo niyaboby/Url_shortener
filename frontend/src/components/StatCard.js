@@ -20,8 +20,8 @@ export default function StatCard({ icon, label, value, sub, color = 'var(--accen
         {sub && <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 6 }}>{sub}</div>}
       </div>
       {trend !== undefined && (
-        <div style={{ fontSize: 12, color: trend >= 0 ? 'var(--green)' : 'var(--red)' }}>
-          {trend >= 0 ? '↑' : '↓'} {Math.abs(trend)}% vs last week
+        <div style={{ fontSize: 12, color: trend > 0 ? 'var(--green)' : trend < 0 ? 'var(--red)' : 'var(--text-3)' }}>
+          {trend > 0 ? '↑' : trend < 0 ? '↓' : '→'} {Math.abs(trend)}% vs last week
         </div>
       )}
     </div>
